@@ -1,0 +1,17 @@
+{
+  "name": "lariku",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LARIKU running tracker packaged with Capacitor 9 for Android",
+  "scripts": {
+    "test": "node scripts/verify-project.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
