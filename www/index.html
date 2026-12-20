@@ -138,10 +138,41 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #go .ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg);pointer-events:none}
 #go .rg{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:239;stroke-dashoffset:239}
 .hint{display:block;text-align:center;color:var(--mu);font-size:12px;margin-top:8px;flex:none;letter-spacing:.04em;text-transform:none}
+
+/* ===== Swipeable statistics panels ===== */
+.pager{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;touch-action:pan-x pan-y}
+.pgp{scroll-snap-stop:always}
+.pgp.p2{padding:34px 18px 4px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:none}
+.pgp.p2::-webkit-scrollbar{display:none}
+.ptl{display:flex;align-items:center;gap:8px;flex:none;margin:0 2px 8px;color:#d0d3da;font-size:13px;font-weight:600;letter-spacing:.04em}
+.ptl .ic svg.i{width:18px;height:18px}
+.sg{flex:1;min-height:0;grid-template-rows:repeat(2,minmax(72px,1fr))}
+.cd.sp{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;padding:10px 14px;background:var(--cd);border:1px solid var(--ln);border-radius:16px}
+.cd.sp small{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.sp .vv{display:flex;align-items:baseline;gap:6px;min-width:0}
+.sp .vv b{margin:0;font-size:clamp(24px,4.6dvh,40px);line-height:1.05;font-weight:800;letter-spacing:-1px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sp .vv u{text-decoration:none;color:var(--mu);font-size:13px;font-weight:500;white-space:nowrap}
+.sp.ll .vv{gap:3px}.sp.ll .vv b{font-size:min(21px,5.6vw);letter-spacing:-.5px}.sp.ll .vv u{font-size:12px}
+.dots{gap:0;margin:6px 0 2px;padding:4px 0}
+.dots i{box-sizing:content-box;border:4px solid transparent;background-clip:padding-box;margin:-4px 0;cursor:pointer}
+.dots i.on{background-clip:padding-box}
+@media (max-height:660px){.pgp.p2{padding-top:30px}.ptl{display:none}.sg{grid-template-rows:repeat(2,minmax(50px,1fr));gap:8px}.cd.sp{padding:6px 12px;gap:2px}.cd.sp small{font-size:10px}.sp .vv b{font-size:clamp(21px,4.2dvh,28px)}.sp.ll .vv b{font-size:min(19px,5.2vw)}}
+.gv .rn{position:relative;top:10px}
+/* ===== Pace card: 10% smaller (width, padding, type, icon, chart); scoped to the pace card only ===== */
+.pc2{width:calc((100% - 28px)*.9);margin:-12.6px auto 0;padding:10.8px 12.6px;border-radius:19.8px}
+.pc2 .ph{gap:7.2px}.pc2 .ph b{font-size:19.8px}.pc2 .ph u{font-size:12.6px}.pc2 .ph .ic svg.i{width:19.8px;height:19.8px}
+.pc2 .pw{gap:7.2px;margin-top:5.4px;height:57.6px}.pc2 .ya{font-size:10.8px;width:30.6px}
+
+/* ===== Static decorative map background (5% opacity, fixed, non-interactive) ===== */
+#app{background:var(--bg)}
+#bgmap{position:absolute;inset:0;width:100%;height:100%;opacity:.05;pointer-events:none;z-index:0}
+.scr,#sDone,#sMot{background:transparent!important}
+#app:has(#sDone.on),#app:has(#sMot.on){background:#000}
 </style>
 </head>
 <body>
 <div id="app">
+<svg id="bgmap" aria-hidden="true" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"></svg>
 <section class="scr on" id="sRun">
   <div class="qb" id="qb"><i id="qbi"></i></div>
   <div class="hd">
@@ -168,13 +199,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
       <div class="pc2"><div class="ph"><span class="ic" data-ic="gauge"></span><span data-i="pcn"></span><b id="pcv">--:--</b><u>/km</u></div>
         <div class="pw"><div class="ya" id="ya"></div><svg id="pg" viewBox="0 0 300 70" preserveAspectRatio="none"></svg></div></div>
     </div>
-    <div class="pgp p2"><div class="g2">
-      <div class="cd"><small data-i="st"></small><b id="stv">0</b></div>
-      <div class="cd"><small data-i="cad"></small><b id="cdv">0</b></div>
-      <div class="cd"><small data-i="avg"></small><b id="avs">0.0</b></div>
-      <div class="cd"><small data-i="avp"></small><b id="avp">--:--</b></div>
+    <div class="pgp p2"><div class="ptl"><span class="ic" data-ic="gauge"></span><span data-i="p2t"></span></div><div class="g2 sg">
+      <div class="cd sp"><small data-i="st"></small><div class="vv"><b id="stv">0</b><u data-i="stu"></u></div></div>
+      <div class="cd sp"><small data-i="cadl"></small><div class="vv"><b id="cdv">0</b><u>spm</u></div></div>
+      <div class="cd sp"><small data-i="avgl"></small><div class="vv"><b id="avs">0.0</b><u data-i="u"></u></div></div>
+      <div class="cd sp"><small data-i="avp"></small><div class="vv"><b id="avp">--:--</b><u>/km</u></div></div>
     </div></div>
-    <div class="pgp p2"><div class="g2" id="gI3"></div></div>
+    <div class="pgp p2"><div class="ptl"><span class="ic" data-ic="pin"></span><span data-i="p3t"></span></div><div class="g2 sg" id="gI3"></div></div>
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
   <div class="ctl2">
@@ -210,8 +241,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <section class="scr" id="sGps">
   <div class="top"><button class="ib" id="gx" data-ic="x"></button><b class="ht" data-i="gpst"></b><span style="width:42px"></span></div>
-  <svg id="map" viewBox="0 0 340 340" style="width:100%;max-height:50dvh;flex:none;background:var(--cd);border:1px solid var(--ln);border-radius:14px;margin-top:8px"></svg>
-  <div class="g2" id="gI" style="margin-top:12px"></div>
+  <svg id="map" viewBox="0 0 340 340" style="width:100%;flex:1;min-height:0;background:var(--cd);border:1px solid var(--ln);border-radius:14px;margin-top:8px"></svg>
 </section>
 
 <section class="scr" id="sSet">
@@ -242,9 +272,9 @@ const C=Object.assign({wt:70,stride:.78,bpm:170,met:0},LS.g("rt_cfg",{}));
 C.iv=Object.assign({on:0,run:2,walk:1,n:8},C.iv);C.ch=Object.assign({min:10,txt:"",clip:""},C.ch);
 const save=()=>LS.s("rt_cfg",C),nf=()=>L==="id"?"id-ID":"en-US";
 
-const D={id:{cs:"Kecepatan Saat Ini",u:"km/j",gpst:"GPS",rt:"Waktu Lari",g_rdy:"GPS siap",g_acq:"GPS: mencari sinyal…",g_low:"Akurasi rendah",g_lost:"Sinyal GPS hilang",g_den:"Izin lokasi ditolak",g_off:"Lokasi mati",g_to:"GPS timeout",g_uns:"GPS tidak didukung",t_lost:"Sinyal GPS hilang. Pindah ke area terbuka.",t_back:"Sinyal GPS pulih.",t_den:"Izin lokasi ditolak. Izinkan lokasi lewat ikon gembok di browser, lalu coba lagi.",t_off:"Lokasi tidak tersedia. Nyalakan GPS di perangkat.",t_to:"GPS belum mendapat sinyal. Pindah ke area terbuka.",cad:"Kadens (spm)",avp:"Pace rata-rata",pcn:"Pace",lkd:"Terkunci. Tahan ikon kunci untuk membuka.",lat:"Lintang",lon:"Bujur",acc:"Akurasi",wait:"Menunggu sinyal GPS…",blk:"Lokasi diblokir. Izinkan di browser.",tm:"Waktu",ds:"Jarak",kc:"Kalori",pc:"Pace /km",st:"Langkah",gps:"GPS Aktif",sen:"Mode Sensor",hold:"Tahan untuk selesai",go:"Mulai",pz:"Jeda",rs:"Lanjut",fin:"Lari Selesai!",avg:"Rata-rata",ok:"Selesai",sh:"Bagikan",set:"Pengaturan",lang:"Bahasa",wt:"Berat badan (kg)",sl:"Panjang langkah (m)",plan:"Paket",free:"Gratis",pro:"Pro",left:"sisa kuota bulan ini",up:"Cuma Rp 3.000 per 2 hari",feat:"Pelatih interval, metronom, sorakan suara, bingo, streak freeze dan kartu share Instagram.",p2:"2 Hari",pw:"Mingguan",pm:"Bulanan",best:"Paling Hemat",cont:"Lanjut ke pembayaran",scan:"Scan QRIS, bayar, lalu konfirmasi.",wa:"Konfirmasi via WhatsApp",code:"Masukkan Kode Aktivasi",act:"Aktifkan",bad:"Kode tidak valid",okc:"Pro aktif sampai ",bingo:"Bingo",hist:"Riwayat",tools:"Alat",qout:"Kuota gratis bulan ini habis. Upgrade ke Pro.",iv:"Pelatih Interval",rn:"Lari (mnt)",wk:"Jalan (mnt)",rd:"Ronde",bp:"Metronom (BPM)",ch:"Sorakan Suara",cm:"Di menit ke",ct:"Teks semangat",rec:"Rekam",clr:"Hapus rekaman",saved:"Tersimpan",nomic:"Mikrofon tidak tersedia",cr:"Lari",cw:"Jalan",cf:"Latihan selesai, kerja bagus",cd:"Ayo, kamu pasti bisa!",stk:"Streak",fz:"Freeze tersisa",nb:"Papan baru",t1:"Overlay",t2:"Hitam",t3:"Putih",exp:"Pro sampai ",none:"Belum ada lari.",day:"hari",tg:"Bingo baru: ",bn:"BINGO! Satu baris selesai",sg:"Cadence",dur:"DURASI",pace:"PACE",gps0:"Lokasi hanya dipakai di perangkat ini, hanya saat lari berjalan, dan berhenti saat Jeda atau Selesai. Jika GPS tidak tersedia, kecepatan diperkirakan dari sensor langkah dan diberi label Mode Sensor.",wam:"Halo, saya mau aktivasi Pro paket ",b_m10:"10 menit",b_m20:"20 menit",b_m30:"30 menit",b_s1:"1.000 langkah",b_s3:"3.000 langkah",b_s6:"6.000 langkah",b_early:"Sebelum 06:00",b_st3:"Streak 3 hari",b_st7:"Streak 7 hari",
+const D={id:{p2t:"Statistik Lari",p3t:"Data GPS",stu:"langkah",spdl:"Kecepatan",cadl:"Kadens",avgl:"Kec. Rata-rata",cs:"Kecepatan Saat Ini",u:"km/j",gpst:"GPS",rt:"Waktu Lari",g_rdy:"GPS siap",g_acq:"GPS: mencari sinyal…",g_low:"Akurasi rendah",g_lost:"Sinyal GPS hilang",g_den:"Izin lokasi ditolak",g_off:"Lokasi mati",g_to:"GPS timeout",g_uns:"GPS tidak didukung",t_lost:"Sinyal GPS hilang. Pindah ke area terbuka.",t_back:"Sinyal GPS pulih.",t_den:"Izin lokasi ditolak. Izinkan lokasi lewat ikon gembok di browser, lalu coba lagi.",t_off:"Lokasi tidak tersedia. Nyalakan GPS di perangkat.",t_to:"GPS belum mendapat sinyal. Pindah ke area terbuka.",cad:"Kadens (spm)",avp:"Pace rata-rata",pcn:"Pace",lkd:"Terkunci. Tahan ikon kunci untuk membuka.",lat:"Lintang",lon:"Bujur",acc:"Akurasi",wait:"Menunggu sinyal GPS…",blk:"Lokasi diblokir. Izinkan di browser.",tm:"Waktu",ds:"Jarak",kc:"Kalori",pc:"Pace /km",st:"Langkah",gps:"GPS Aktif",sen:"Mode Sensor",hold:"Tahan untuk selesai",go:"Mulai",pz:"Jeda",rs:"Lanjut",fin:"Lari Selesai!",avg:"Rata-rata",ok:"Selesai",sh:"Bagikan",set:"Pengaturan",lang:"Bahasa",wt:"Berat badan (kg)",sl:"Panjang langkah (m)",plan:"Paket",free:"Gratis",pro:"Pro",left:"sisa kuota bulan ini",up:"Cuma Rp 3.000 per 2 hari",feat:"Pelatih interval, metronom, sorakan suara, bingo, streak freeze dan kartu share Instagram.",p2:"2 Hari",pw:"Mingguan",pm:"Bulanan",best:"Paling Hemat",cont:"Lanjut ke pembayaran",scan:"Scan QRIS, bayar, lalu konfirmasi.",wa:"Konfirmasi via WhatsApp",code:"Masukkan Kode Aktivasi",act:"Aktifkan",bad:"Kode tidak valid",okc:"Pro aktif sampai ",bingo:"Bingo",hist:"Riwayat",tools:"Alat",qout:"Kuota gratis bulan ini habis. Upgrade ke Pro.",iv:"Pelatih Interval",rn:"Lari (mnt)",wk:"Jalan (mnt)",rd:"Ronde",bp:"Metronom (BPM)",ch:"Sorakan Suara",cm:"Di menit ke",ct:"Teks semangat",rec:"Rekam",clr:"Hapus rekaman",saved:"Tersimpan",nomic:"Mikrofon tidak tersedia",cr:"Lari",cw:"Jalan",cf:"Latihan selesai, kerja bagus",cd:"Ayo, kamu pasti bisa!",stk:"Streak",fz:"Freeze tersisa",nb:"Papan baru",t1:"Overlay",t2:"Hitam",t3:"Putih",exp:"Pro sampai ",none:"Belum ada lari.",day:"hari",tg:"Bingo baru: ",bn:"BINGO! Satu baris selesai",sg:"Cadence",dur:"DURASI",pace:"PACE",gps0:"Lokasi hanya dipakai di perangkat ini, hanya saat lari berjalan, dan berhenti saat Jeda atau Selesai. Jika GPS tidak tersedia, kecepatan diperkirakan dari sensor langkah dan diberi label Mode Sensor.",wam:"Halo, saya mau aktivasi Pro paket ",b_m10:"10 menit",b_m20:"20 menit",b_m30:"30 menit",b_s1:"1.000 langkah",b_s3:"3.000 langkah",b_s6:"6.000 langkah",b_early:"Sebelum 06:00",b_st3:"Streak 3 hari",b_st7:"Streak 7 hari",
 q:[["Terus","Maju!","Kamu makin kuat di setiap langkah."],["Kerja","Bagus!","Setiap menit berarti."],["Jangan","Berhenti!","Dirimu nanti akan berterima kasih."]]},
-en:{cs:"Current Speed",u:"km/h",gpst:"GPS",rt:"Run Time",g_rdy:"GPS ready",g_acq:"GPS: acquiring…",g_low:"Low accuracy",g_lost:"GPS signal lost",g_den:"Location permission denied",g_off:"Location is off",g_to:"GPS timeout",g_uns:"GPS unsupported",t_lost:"GPS signal lost. Move to an open area.",t_back:"GPS signal recovered.",t_den:"Location permission denied. Allow location from the lock icon in your browser, then try again.",t_off:"Location unavailable. Turn on GPS on your device.",t_to:"No GPS signal yet. Move to an open area.",cad:"Cadence (spm)",avp:"Avg pace",pcn:"Pace",lkd:"Locked. Hold the lock icon to unlock.",lat:"Latitude",lon:"Longitude",acc:"Accuracy",wait:"Waiting for GPS signal…",blk:"Location is blocked. Allow it in your browser.",tm:"Time",ds:"Distance",kc:"Calories",pc:"Pace /km",st:"Steps",gps:"GPS Active",sen:"Sensor Mode",hold:"Hold to finish",go:"Start",pz:"Pause",rs:"Resume",fin:"Run Complete!",avg:"Avg Speed",ok:"Done",sh:"Share",set:"Settings",lang:"Language",wt:"Body weight (kg)",sl:"Stride length (m)",plan:"Plan",free:"Free",pro:"Pro",left:"quota left this month",up:"Only Rp 3,000 per 2 days",feat:"Interval coach, metronome, voice cheers, bingo, streak freeze and Instagram share cards.",p2:"2 Days",pw:"Weekly",pm:"Monthly",best:"Best value",cont:"Continue to payment",scan:"Scan QRIS, pay, then confirm.",wa:"Confirm via WhatsApp",code:"Enter Activation Code",act:"Activate",bad:"Invalid code",okc:"Pro active until ",bingo:"Bingo",hist:"History",tools:"Tools",qout:"Free quota used up this month. Upgrade to Pro.",iv:"Interval Coach",rn:"Run (min)",wk:"Walk (min)",rd:"Rounds",bp:"Metronome (BPM)",ch:"Voice Cheer",cm:"At minute",ct:"Cheer text",rec:"Record",clr:"Delete recording",saved:"Saved",nomic:"Microphone unavailable",cr:"Run",cw:"Walk",cf:"Workout complete, great job",cd:"Come on, you can do it!",stk:"Streak",fz:"Freezes left",nb:"New board",t1:"Overlay",t2:"Black",t3:"White",exp:"Pro until ",none:"No runs yet.",day:"days",tg:"New bingo: ",bn:"BINGO! A line is complete",sg:"Cadence",dur:"DURATION",pace:"PACE",gps0:"Location stays on this device, is used only while a run is active, and stops on Pause or Finish. If GPS is unavailable, speed is estimated from the step sensor and labeled Sensor Mode.",wam:"Hi, I want to activate Pro plan ",b_m10:"10 minutes",b_m20:"20 minutes",b_m30:"30 minutes",b_s1:"1,000 steps",b_s3:"3,000 steps",b_s6:"6,000 steps",b_early:"Before 6 AM",b_st3:"3-day streak",b_st7:"7-day streak",
+en:{p2t:"Run Statistics",p3t:"GPS Data",stu:"steps",spdl:"Speed",cadl:"Cadence",avgl:"Avg Speed",cs:"Current Speed",u:"km/h",gpst:"GPS",rt:"Run Time",g_rdy:"GPS ready",g_acq:"GPS: acquiring…",g_low:"Low accuracy",g_lost:"GPS signal lost",g_den:"Location permission denied",g_off:"Location is off",g_to:"GPS timeout",g_uns:"GPS unsupported",t_lost:"GPS signal lost. Move to an open area.",t_back:"GPS signal recovered.",t_den:"Location permission denied. Allow location from the lock icon in your browser, then try again.",t_off:"Location unavailable. Turn on GPS on your device.",t_to:"No GPS signal yet. Move to an open area.",cad:"Cadence (spm)",avp:"Avg pace",pcn:"Pace",lkd:"Locked. Hold the lock icon to unlock.",lat:"Latitude",lon:"Longitude",acc:"Accuracy",wait:"Waiting for GPS signal…",blk:"Location is blocked. Allow it in your browser.",tm:"Time",ds:"Distance",kc:"Calories",pc:"Pace /km",st:"Steps",gps:"GPS Active",sen:"Sensor Mode",hold:"Hold to finish",go:"Start",pz:"Pause",rs:"Resume",fin:"Run Complete!",avg:"Avg Speed",ok:"Done",sh:"Share",set:"Settings",lang:"Language",wt:"Body weight (kg)",sl:"Stride length (m)",plan:"Plan",free:"Free",pro:"Pro",left:"quota left this month",up:"Only Rp 3,000 per 2 days",feat:"Interval coach, metronome, voice cheers, bingo, streak freeze and Instagram share cards.",p2:"2 Days",pw:"Weekly",pm:"Monthly",best:"Best value",cont:"Continue to payment",scan:"Scan QRIS, pay, then confirm.",wa:"Confirm via WhatsApp",code:"Enter Activation Code",act:"Activate",bad:"Invalid code",okc:"Pro active until ",bingo:"Bingo",hist:"History",tools:"Tools",qout:"Free quota used up this month. Upgrade to Pro.",iv:"Interval Coach",rn:"Run (min)",wk:"Walk (min)",rd:"Rounds",bp:"Metronome (BPM)",ch:"Voice Cheer",cm:"At minute",ct:"Cheer text",rec:"Record",clr:"Delete recording",saved:"Saved",nomic:"Microphone unavailable",cr:"Run",cw:"Walk",cf:"Workout complete, great job",cd:"Come on, you can do it!",stk:"Streak",fz:"Freezes left",nb:"New board",t1:"Overlay",t2:"Black",t3:"White",exp:"Pro until ",none:"No runs yet.",day:"days",tg:"New bingo: ",bn:"BINGO! A line is complete",sg:"Cadence",dur:"DURATION",pace:"PACE",gps0:"Location stays on this device, is used only while a run is active, and stops on Pause or Finish. If GPS is unavailable, speed is estimated from the step sensor and labeled Sensor Mode.",wam:"Hi, I want to activate Pro plan ",b_m10:"10 minutes",b_m20:"20 minutes",b_m30:"30 minutes",b_s1:"1,000 steps",b_s3:"3,000 steps",b_s6:"6,000 steps",b_early:"Before 6 AM",b_st3:"3-day streak",b_st7:"7-day streak",
 q:[["Keep","Going!","You’re getting stronger with every step."],["Nice","Work!","Every minute counts."],["Never","Quit!","Your future self will thank you."]]}};
 const t=k=>D[L][k]||k;
 const IC={play:'<path fill="currentColor" stroke="none" d="M8 5v14l11-7z"/>',pause:'<rect x="6" y="4.5" width="4.2" height="15" rx="1.5" fill="currentColor" stroke="none"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.5" fill="currentColor" stroke="none"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',road:'<path fill="currentColor" stroke="none" d="M9 3h6l4 18h-5l-.4-3h-1.2l-.4 3H5zM11.3 8.5v2.2h1.4V8.5zm-.5 4.5v2.2h2.4V13z"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M9.5 2.5h5M12 2.5V5"/>',flame:'<path fill="currentColor" stroke="none" d="M12.5 2c.6 4 5.5 6 5.5 11.5a6 6 0 0 1-12 0c0-2.2 1-3.6 2.2-4.8.2 1.8 1 2.8 2.2 3.2C10 8.5 10.6 5 12.5 2z"/>',gauge:'<path d="M3.5 17a9 9 0 1 1 17 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.2" fill="currentColor"/>',run:'<path fill="currentColor" stroke="none" d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1l-5.2 2.2v4.7h2v-3.4l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>'};
@@ -320,16 +350,24 @@ function draw(){
   $("spd").textContent=v.toFixed(1);$("tmv").textContent=fmt(S.t);$("dsv").textContent=(S.dist/1000).toFixed(2);$("kcv").textContent=Math.round(S.cal);
   const kv=S.spd*3.6;$("pcv").textContent=kv>1.5?fmt(Math.min(3599,3600/kv)):"--:--";$("stv").textContent=S.steps.toLocaleString(nf());
   const g=gpsUse()&&S.st==="run"&&S.gst==="ok";$("md").classList.toggle("g",g);$("md").querySelector("span").textContent=gpsLabel()}
-const gcards=()=>{const P=S.pos,c=(l,v)=>`<div class="cd"><small>${l}</small><b style="font-size:21px">${v}</b></div>`;return c(t("lat"),P?P.la.toFixed(5):"--")+c(t("lon"),P?P.lo.toFixed(5):"--")+c(t("acc"),P?"±"+Math.round(P.ac)+" m":"--")+c(t("u"),P&&P.sp!=null&&P.sp>=0?(P.sp*3.6).toFixed(1):"--")};
+const gcards=()=>{const P=S.pos,c=(l,v,u,x)=>`<div class="cd sp${x||""}"><small>${l}</small><div class="vv"><b>${v}</b><u>${u}</u></div></div>`;return c(t("lat"),P?P.la.toFixed(5):"--","°"," ll")+c(t("lon"),P?P.lo.toFixed(5):"--","°"," ll")+c(t("acc"),P?"±"+Math.round(P.ac):"--","m")+c(t("spdl"),P&&P.sp!=null&&P.sp>=0?(P.sp*3.6).toFixed(1):"--",t("u"))};
+/* Static decorative map (generated once, never updated): not tied to GPS, no pan/zoom. */
+(()=>{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;let h='';
+[[26,96,124,84],[250,300,116,92],[58,520,104,112],[284,650,92,72]].forEach(b=>h+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="18" fill="#2a5a3a"/>`);
+h+='<path d="M-30 430C80 380 150 480 250 436S380 360 440 396" fill="none" stroke="#2a4f8a" stroke-width="46" stroke-linecap="round"/>';
+let g='';for(let i=-4;i<18;i++){const y=i*52+(r()-.5)*14;g+=`<path d="M-260 ${y.toFixed(0)}H660" stroke="#3a4150" stroke-width="2.5"/>`}
+for(let i=-4;i<14;i++){const x=i*52+(r()-.5)*14;g+=`<path d="M${x.toFixed(0)} -260V1060" stroke="#3a4150" stroke-width="2.5"/>`}
+h+=`<g transform="rotate(-14 200 400)">${g}</g>`;
+for(let i=0;i<6;i++){const x=r()*400,y=r()*800,a=r()*Math.PI,L=300+r()*260,dx=Math.cos(a)*L,dy=Math.sin(a)*L;h+=`<path d="M${(x-dx).toFixed(0)} ${(y-dy).toFixed(0)}L${(x+dx).toFixed(0)} ${(y+dy).toFixed(0)}" stroke="#5b6578" stroke-width="6" fill="none"/>`}
+document.getElementById('bgmap').innerHTML=h})();
 const MBG=(()=>{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;let h='<rect width="400" height="190" fill="#13161c"/>';[[24,110,78,54],[290,14,84,44],[322,128,56,44]].forEach(b=>h+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="14" fill="#15231a"/>`);h+='<path d="M250 190C285 148 340 128 400 122V190Z" fill="#14203a"/>';for(let i=0;i<16;i++){const x=r()*400,y=r()*190,a=(i%2?0:1.5708)+(r()-.5)*.9,L=110+r()*180,dx=Math.cos(a)*L,dy=Math.sin(a)*L;h+=`<path d="M${(x-dx).toFixed(0)} ${(y-dy).toFixed(0)}L${(x+dx).toFixed(0)} ${(y+dy).toFixed(0)}" stroke="${i%3?"#1a1e26":"#20252e"}" stroke-width="${i%3?3:6}" fill="none"/>`}return h})();
 function mapMini(){
-  const P=S.pos,pp=S.rt.length?S.rt:(P?[[P.la,P.lo]]:[]);let h=MBG;
+  const P=S.pos,pp=S.rt.length?S.rt:(P?[[P.la,P.lo]]:[]);let h="";
   if(!pp.length)h+=`<text x="200" y="110" fill="#6b7280" text-anchor="middle" font-size="14">${S.perr===1?t("blk"):t("wait")}</text>`;
   else{const o=pp[0],k=Math.cos(o[0]*Math.PI/180),Q=pp.map(p=>[(p[1]-o[1])*k*111320,-(p[0]-o[0])*111320]),xs=Q.map(q=>q[0]),ys=Q.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=Math.min(300/Math.max(x1-x0,40),110/Math.max(y1-y0,40)),cx=(x0+x1)/2,cy=(y0+y1)/2,X=q=>200+(q[0]-cx)*sc,Y=q=>112+(q[1]-cy)*sc;
     const sk=Math.ceil(Q.length/300),L=Q.filter((q,i)=>i%sk===0);L.push(Q[Q.length-1]);
     if(L.length>1)h+=`<path d="M${L.map(q=>X(q).toFixed(1)+" "+Y(q).toFixed(1)).join("L")}" fill="none" stroke="#f26b1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
-    h+=`<circle cx="${X(Q[0])}" cy="${Y(Q[0])}" r="9" fill="#4cc24a" stroke="#fff" stroke-width="3"/>`;
-    if(L.length>1)h+=`<circle cx="${X(Q[Q.length-1])}" cy="${Y(Q[Q.length-1])}" r="11" fill="url(#ck)" stroke="#fff" stroke-width="3"/>`}
+    }
   $("mm").innerHTML=`<defs><pattern id="ck" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#111"/><rect x="4" y="4" width="4" height="4" fill="#111"/></pattern></defs>`+h}
 function paceChart(){
   const pv=S.sh.slice(-120).map(v=>v>1.5?3600/v:null).filter(x=>x),n=pv.length,W=300;let lo=240,hi=360;
@@ -437,25 +475,12 @@ $("shGo").onclick=()=>card(tmpl).toBlob(async b=>{const f=new File([b],"run.png"
 /* ---------- wiring ---------- */
 function mapDraw(){
   const m=$("map"),P=S.pos,pts=S.rt.slice();if(P)pts.push([P.la,P.lo]);
-  const cd=(l,v)=>`<div class="cd"><small>${l}</small><b style="font-size:21px">${v}</b></div>`;
-  $("gI").innerHTML=cd(t("lat"),P?P.la.toFixed(5):"--")+cd(t("lon"),P?P.lo.toFixed(5):"--")+cd(t("acc"),P?"±"+Math.round(P.ac)+" m":"--")+cd(t("u"),P&&P.sp!=null&&P.sp>=0?(P.sp*3.6).toFixed(1):"--");
   if(!pts.length){m.innerHTML=`<text x="170" y="170" fill="#8e929b" text-anchor="middle" font-size="15">${S.perr===1?t("blk"):t("wait")}</text>`;return}
-  const o=pts[0],k=Math.cos(o[0]*Math.PI/180),xy=p=>[(p[1]-o[1])*k*111320,-(p[0]-o[0])*111320];
-  const Q=pts.map(xy),cu=Q[Q.length-1];let md=30;Q.forEach(q=>md=Math.max(md,Math.abs(q[0]-cu[0]),Math.abs(q[1]-cu[1])));
-  const sc=150/md,X=q=>170+(q[0]-cu[0])*sc,Y=q=>170+(q[1]-cu[1])*sc;
-  const NS=[5,10,20,50,100,200,500,1000,2000,5000],st=NS.find(n=>n*sc>=44)||5000;
-  let h="";
-  for(let g=Math.floor((cu[0]-170/sc)/st);g<=Math.ceil((cu[0]+170/sc)/st);g++){const x=170+(g*st-cu[0])*sc;h+=`<line x1="${x}" y1="0" x2="${x}" y2="340" stroke="#24262b"/>`}
-  for(let g=Math.floor((cu[1]-170/sc)/st);g<=Math.ceil((cu[1]+170/sc)/st);g++){const y=170+(g*st-cu[1])*sc;h+=`<line x1="0" y1="${y}" x2="340" y2="${y}" stroke="#24262b"/>`}
-  const sk=Math.ceil(Q.length/400),L=Q.filter((q,i)=>i%sk===0);L.push(cu);
-  if(L.length>1)h+=`<path d="M${L.map(q=>X(q).toFixed(1)+" "+Y(q).toFixed(1)).join("L")}" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
-  h+=`<circle cx="${X(Q[0])}" cy="${Y(Q[0])}" r="5" fill="#fff"/>`;
-  if(P)h+=`<circle cx="170" cy="170" r="${Math.max(8,P.ac*sc)}" fill="rgba(255,90,31,.12)" stroke="#ff5a1f" stroke-width="1.5"/>`;
-  h+=`<circle cx="170" cy="170" r="7" fill="#ff5a1f" stroke="#fff" stroke-width="2.5"/>`;
-  if(P&&P.hd!=null&&!isNaN(P.hd))h+=`<path transform="translate(170 170) rotate(${P.hd})" d="M0 -20L6 -11H-6Z" fill="#fff"/>`;
-  const bl=NS.filter(n=>n*sc<=100).pop()||5,bw=bl*sc;
-  h+=`<path d="M20 322h${bw}M20 316v12M${20+bw} 316v12" stroke="#fff" stroke-width="2" fill="none"/><text x="${28+bw}" y="327" fill="#fff" font-size="13">${bl>=1000?bl/1000+" km":bl+" m"}</text><path d="M316 14l7 16h-14z" fill="#fff"/><text x="316" y="46" fill="#8e929b" font-size="12" text-anchor="middle">N</text>`;
-  m.innerHTML=h;
+  if(pts.length<2){m.innerHTML="";return}
+  /* route line only: the whole route is fitted and centred, no grid, position dot, accuracy ring, scale bar or compass */
+  const o=pts[0],k=Math.cos(o[0]*Math.PI/180),Q=pts.map(p=>[(p[1]-o[1])*k*111320,-(p[0]-o[0])*111320]),xs=Q.map(q=>q[0]),ys=Q.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=280/Math.max(x1-x0,y1-y0,40),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  const sk=Math.ceil(Q.length/400),L=Q.filter((q,i)=>i%sk===0);L.push(Q[Q.length-1]);
+  m.innerHTML=`<path d="M${L.map(q=>(170+(q[0]-cx)*sc).toFixed(1)+" "+(170+(q[1]-cy)*sc).toFixed(1)).join("L")}" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 $("bm").onclick=()=>{show("sGps");gpsSync();mapDraw()};
 $("gx").onclick=()=>{show("sRun");gpsSync()};
@@ -467,6 +492,8 @@ go.onpointerleave=go.onpointercancel=hsr;
 function lkUi(){lk.innerHTML=svgI(lockd?"lock":"unlock");lk.style.color=lockd?"var(--or)":""}
 lk.onpointerdown=()=>{if(!lockd){lockd=true;lkUi();toast(t("lkd"))}else lt=setTimeout(()=>{lockd=false;lkUi();vib(20)},700)};
 lk.onpointerup=lk.onpointerleave=()=>clearTimeout(lt);
+Q$("#dots i").forEach((d,i)=>d.onclick=()=>{const g=$("pager");g.scrollTo({left:i*g.clientWidth,behavior:"smooth"})});
+addEventListener("resize",()=>{const g=$("pager"),i=Math.max(0,[...Q$("#dots i")].findIndex(d=>d.classList.contains("on")));g.style.scrollBehavior="auto";g.scrollLeft=i*g.clientWidth;g.style.scrollBehavior=""});
 $("pager").onscroll=()=>{const pg=$("pager"),i=Math.round(pg.scrollLeft/pg.clientWidth);Q$("#dots i").forEach((d,j)=>d.classList.toggle("on",j===i))};
 lkUi();
 $("bp").onclick=()=>{hubFrom="sRun";openPro()};
