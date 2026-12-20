@@ -34,7 +34,7 @@ jobs:
         run: npm test
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@v4.0.2
         with:
           packages: 'platform-tools'
 
